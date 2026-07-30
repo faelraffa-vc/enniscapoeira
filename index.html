@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ennis Capoeira — Capoeira Group</title>
+  <link rel="icon" type="image/jpeg" href="https://z-cdn-media.chatglm.cn/files/a7814a84-8fa6-4dd6-a986-d4cb6f16dfb0.jpg?auth_key=1885341142-776131fb75b7417e9f5c535c168cf580-0-f2b37573c628fa303e113d455976e922">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -32,20 +33,36 @@
     ::-webkit-scrollbar-track{background:#1a1a1a}
     ::-webkit-scrollbar-thumb{background:#f97316;border-radius:4px}
     ::-webkit-scrollbar-thumb:hover{background:#ea580c}
+
+    /* Hero video — covers ENTIRE screen, no black areas */
     .hero-video-wrapper{position:absolute;inset:0;overflow:hidden;z-index:0}
-    .hero-video-wrapper iframe{position:absolute;top:50%;left:50%;width:56.25vh;height:100vh;min-width:100vw;min-height:177.78vw;transform:translate(-50%,-50%);pointer-events:none}
-    .hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,rgba(0,0,0,.78) 0%,rgba(234,88,12,.50) 50%,rgba(0,0,0,.75) 100%)}
+    .hero-video-wrapper iframe{
+      position:absolute;top:50%;left:50%;
+      width:100vw;height:177.78vw;
+      min-height:100vh;min-width:56.25vh;
+      transform:translate(-50%,-50%);
+      pointer-events:none;
+    }
+    .hero-overlay{
+      position:absolute;inset:0;z-index:1;
+      background:linear-gradient(180deg,rgba(0,0,0,.65) 0%,rgba(234,88,12,.35) 50%,rgba(0,0,0,.70) 100%);
+    }
+
     @keyframes float-slow{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-20px) rotate(2deg)}100%{transform:translateY(0) rotate(0)}}
     .anim-float{animation:float-slow 6s ease-in-out infinite}
     .anim-float-delayed{animation:float-slow 7s ease-in-out infinite 1s}
+
     .video-card:hover .video-overlay{opacity:1}
     .video-card:hover .video-thumb{transform:scale(1.05)}
+
     .nav-link.active{color:#f97316}
     .nav-link.active::after{width:100%}
     .nav-link::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:#f97316;transition:width .3s ease}
     .nav-link:hover::after{width:100%}
+
     .wave-divider{position:relative}
     .wave-divider::after{content:'';position:absolute;bottom:-2px;left:0;width:100%;height:60px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60'%3E%3Cpath fill='%23ffffff' d='M0,30 C360,60 720,0 1080,30 C1260,45 1380,40 1440,35 L1440,60 L0,60 Z'/%3E%3C/svg%3E") no-repeat center bottom;background-size:cover}
+
     .timeline-line{background:linear-gradient(to bottom,#f97316,#16a34a)}
     .stat-number{background:linear-gradient(135deg,#f97316,#fb923c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
     .mobile-menu{transform:translateX(100%);transition:transform .4s cubic-bezier(.16,1,.3,1)}
@@ -58,6 +75,7 @@
     .toast.show{transform:translateY(0);opacity:1}
     .featured-glow{box-shadow:0 0 60px rgba(249,115,22,.15),0 0 120px rgba(249,115,22,.08)}
     .text-gradient-orange{background:linear-gradient(135deg,#f97316,#fb923c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
     .photo-card{border-radius:1rem;overflow:hidden;position:relative;cursor:pointer;height:320px}
     .photo-card img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .7s ease}
     .photo-card:hover img{transform:scale(1.05)}
@@ -65,6 +83,10 @@
     .photo-card:hover .photo-caption{opacity:1;transform:translateY(0)}
     @media(min-width:768px){.photo-card{height:380px}}
     @media(min-width:1024px){.photo-card{height:340px}}
+
+    /* Cloudinary vertical video container */
+    .cloudinary-embed-wrap{position:relative;width:100%;max-width:380px;border-radius:1.5rem;overflow:hidden;box-shadow:0 25px 60px rgba(0,0,0,.25)}
+    .cloudinary-embed-wrap iframe{width:100%;aspect-ratio:9/16;display:block;border:none}
   </style>
 </head>
 <body class="font-sans text-neutral-800 bg-white overflow-x-hidden">
@@ -83,6 +105,7 @@
         <div class="hidden md:flex items-center gap-8">
           <a href="#historia" class="nav-link relative text-sm font-medium nav-text-color transition-colors duration-300 hover:text-capoeira-orange">History</a>
           <a href="#videos" class="nav-link relative text-sm font-medium nav-text-color transition-colors duration-300 hover:text-capoeira-orange">Performance</a>
+          <a href="#capoeira-show" class="nav-link relative text-sm font-medium nav-text-color transition-colors duration-300 hover:text-capoeira-orange">Capoeira Show</a>
           <a href="#fotos" class="nav-link relative text-sm font-medium nav-text-color transition-colors duration-300 hover:text-capoeira-orange">Photos</a>
           <a href="#relevancia" class="nav-link relative text-sm font-medium nav-text-color transition-colors duration-300 hover:text-capoeira-orange">Reach</a>
           <a href="#contato" class="px-6 py-2.5 bg-capoeira-orange text-white text-sm font-semibold rounded-full hover:bg-capoeira-orange-dark hover:-translate-y-0.5 transition-all duration-300 shadow-md hover:shadow-lg">Contact</a>
@@ -100,6 +123,7 @@
   <div id="mobileMenu" class="mobile-menu fixed inset-0 z-40 bg-white/98 backdrop-blur-md flex flex-col items-center justify-center gap-8">
     <a href="#historia" class="mobile-link text-2xl font-semibold text-neutral-800 hover:text-capoeira-orange transition-colors">History</a>
     <a href="#videos" class="mobile-link text-2xl font-semibold text-neutral-800 hover:text-capoeira-orange transition-colors">Performance</a>
+    <a href="#capoeira-show" class="mobile-link text-2xl font-semibold text-neutral-800 hover:text-capoeira-orange transition-colors">Capoeira Show</a>
     <a href="#fotos" class="mobile-link text-2xl font-semibold text-neutral-800 hover:text-capoeira-orange transition-colors">Photos</a>
     <a href="#relevancia" class="mobile-link text-2xl font-semibold text-neutral-800 hover:text-capoeira-orange transition-colors">Reach</a>
     <a href="#contato" class="mobile-link mt-4 px-8 py-3 bg-capoeira-orange text-white text-lg font-semibold rounded-full">Contact</a>
@@ -155,10 +179,8 @@
         <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-900 tracking-tight mb-6">History of <span class="text-capoeira-orange">Capoeira</span></h2>
         <p class="text-neutral-500 font-light leading-relaxed">A cultural expression born from resistance that became a heritage of humanity.</p>
       </div>
-
       <div class="relative max-w-4xl mx-auto">
         <div class="absolute left-4 md:left-1/2 md:-translate-x-px top-0 bottom-0 w-0.5 timeline-line"></div>
-
         <div class="fade-up relative flex flex-col md:flex-row md:items-center mb-16">
           <div class="md:w-1/2 md:pr-12 md:text-right pl-12 md:pl-0">
             <span class="text-capoeira-orange font-bold text-sm">16th Century</span>
@@ -166,13 +188,8 @@
             <p class="text-neutral-500 font-light leading-relaxed text-sm">Capoeira was born in colonial Brazil, created by enslaved Africans as a form of cultural and physical resistance. Disguised as dance and play, it was a martial art of freedom.</p>
           </div>
           <div class="absolute left-4 md:left-1/2 -translate-x-1/2 w-8 h-8 bg-capoeira-orange rounded-full border-4 border-white shadow-md flex items-center justify-center z-10"><div class="w-2 h-2 bg-white rounded-full"></div></div>
-          <div class="md:w-1/2 md:pl-12 hidden md:block">
-            <div class="w-full h-48 rounded-2xl overflow-hidden shadow-lg">
-              <img src="https://z-cdn-media.chatglm.cn/files/a0eb9372-ff3e-4ad8-b3be-caf4d52601d7.jpg?auth_key=1885353407-cb3919c493a54ec28913a364a2d0a49b-0-0b61f82e398fb3d29667a0817ea38e4f" alt="Capoeira Roda" class="w-full h-full object-cover">
-            </div>
-          </div>
+          <div class="md:w-1/2 md:pl-12 hidden md:block"><div class="w-full h-48 rounded-2xl overflow-hidden shadow-lg"><img src="https://z-cdn-media.chatglm.cn/files/a0eb9372-ff3e-4ad8-b3be-caf4d52601d7.jpg?auth_key=1885353407-cb3919c493a54ec28913a364a2d0a49b-0-0b61f82e398fb3d29667a0817ea38e4f" alt="Capoeira Roda" class="w-full h-full object-cover"></div></div>
         </div>
-
         <div class="fade-up relative flex flex-col md:flex-row-reverse md:items-center mb-16">
           <div class="md:w-1/2 md:pl-12 pl-12 md:text-left">
             <span class="text-capoeira-green font-bold text-sm">19th Century</span>
@@ -180,13 +197,8 @@
             <p class="text-neutral-500 font-light leading-relaxed text-sm">After abolition, capoeira was criminalized. Capoeiristas were persecuted, but the art survived on the streets, in yards, and in clandestine rodas, keeping the flame of freedom alive.</p>
           </div>
           <div class="absolute left-4 md:left-1/2 -translate-x-1/2 w-8 h-8 bg-capoeira-green rounded-full border-4 border-white shadow-md flex items-center justify-center z-10"><div class="w-2 h-2 bg-white rounded-full"></div></div>
-          <div class="md:w-1/2 md:pr-12 hidden md:block">
-            <div class="w-full h-48 rounded-2xl overflow-hidden shadow-lg">
-              <img src="https://z-cdn-media.chatglm.cn/files/146a4aa6-66de-4062-9fc3-13f1712303ce.jpg?auth_key=1885353407-5a7f0ed1444c4aef83f39ca7894fbaf9-0-780789a3d5f27b28cef7e7f633148341" alt="Capoeira Group" class="w-full h-full object-cover">
-            </div>
-          </div>
+          <div class="md:w-1/2 md:pr-12 hidden md:block"><div class="w-full h-48 rounded-2xl overflow-hidden shadow-lg"><img src="https://z-cdn-media.chatglm.cn/files/146a4aa6-66de-4062-9fc3-13f1712303ce.jpg?auth_key=1885353407-5a7f0ed1444c4aef83f39ca7894fbaf9-0-780789a3d5f27b28cef7e7f633148341" alt="Capoeira Group" class="w-full h-full object-cover"></div></div>
         </div>
-
         <div class="fade-up relative flex flex-col md:flex-row md:items-center mb-16">
           <div class="md:w-1/2 md:pr-12 md:text-right pl-12 md:pl-0">
             <span class="text-capoeira-orange font-bold text-sm">1930s — Mestre Bimba</span>
@@ -194,13 +206,8 @@
             <p class="text-neutral-500 font-light leading-relaxed text-sm">Mestre Bimba created Capoeira Regional, systematizing the moves and opening the first academy. Mestre Pastinha defended Capoeira Angola, preserving the original traditions.</p>
           </div>
           <div class="absolute left-4 md:left-1/2 -translate-x-1/2 w-8 h-8 bg-capoeira-orange rounded-full border-4 border-white shadow-md flex items-center justify-center z-10"><div class="w-2 h-2 bg-white rounded-full"></div></div>
-          <div class="md:w-1/2 md:pl-12 hidden md:block">
-            <div class="w-full h-48 rounded-2xl overflow-hidden shadow-lg">
-              <img src="https://z-cdn-media.chatglm.cn/files/80571d44-bb9d-4b3a-a094-e3ae27d5299e.jpg?auth_key=1885353407-9513ca40424c48da82e3899ceba7f25b-0-b4fa1aa874e612c53f5a298f4e1be9b6" alt="Berimbau and Music" class="w-full h-full object-cover">
-            </div>
-          </div>
+          <div class="md:w-1/2 md:pl-12 hidden md:block"><div class="w-full h-48 rounded-2xl overflow-hidden shadow-lg"><img src="https://z-cdn-media.chatglm.cn/files/80571d44-bb9d-4b3a-a094-e3ae27d5299e.jpg?auth_key=1885353407-9513ca40424c48da82e3899ceba7f25b-0-b4fa1aa874e612c53f5a298f4e1be9b6" alt="Berimbau and Music" class="w-full h-full object-cover"></div></div>
         </div>
-
         <div class="fade-up relative flex flex-col md:flex-row-reverse md:items-center">
           <div class="md:w-1/2 md:pl-12 pl-12 md:text-left">
             <span class="text-capoeira-green font-bold text-sm">2014 — World Heritage</span>
@@ -208,14 +215,9 @@
             <p class="text-neutral-500 font-light leading-relaxed text-sm">UNESCO declared capoeira as Intangible Cultural Heritage of Humanity, recognizing it as an expression of resistance, freedom, and Brazilian cultural identity.</p>
           </div>
           <div class="absolute left-4 md:left-1/2 -translate-x-1/2 w-8 h-8 bg-capoeira-green rounded-full border-4 border-white shadow-md flex items-center justify-center z-10"><div class="w-2 h-2 bg-white rounded-full"></div></div>
-          <div class="md:w-1/2 md:pr-12 hidden md:block">
-            <div class="w-full h-48 rounded-2xl overflow-hidden shadow-lg">
-              <img src="https://z-cdn-media.chatglm.cn/files/5fa65b23-e741-4157-aae8-412fb2f76891.jpg?auth_key=1885353407-acaf3c0d5a1d4fbbb20db080736501bc-0-b29fefd3488bc71a02ff8c9c9bb0ec49" alt="Capoeira Festival" class="w-full h-full object-cover">
-            </div>
-          </div>
+          <div class="md:w-1/2 md:pr-12 hidden md:block"><div class="w-full h-48 rounded-2xl overflow-hidden shadow-lg"><img src="https://z-cdn-media.chatglm.cn/files/5fa65b23-e741-4157-aae8-412fb2f76891.jpg?auth_key=1885353407-acaf3c0d5a1d4fbbb20db080736501bc-0-b29fefd3488bc71a02ff8c9c9bb0ec49" alt="Capoeira Festival" class="w-full h-full object-cover"></div></div>
         </div>
       </div>
-
       <div class="mt-24 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <div class="fade-up group p-6 rounded-2xl border border-neutral-100 hover:border-capoeira-orange/30 hover:shadow-lg transition-all duration-300">
           <div class="w-12 h-12 bg-capoeira-orange/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-capoeira-orange group-hover:text-white transition-all duration-300"><iconify-icon icon="lucide:music" width="22" class="text-capoeira-orange group-hover:text-white transition-colors"></iconify-icon></div>
@@ -246,14 +248,12 @@
     <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-capoeira-orange/30 to-transparent"></div>
     <div class="absolute -top-40 -right-40 w-80 h-80 bg-capoeira-orange/5 rounded-full blur-3xl"></div>
     <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-capoeira-orange/5 rounded-full blur-3xl"></div>
-
     <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
       <div class="text-center max-w-2xl mx-auto mb-16 fade-up">
         <span class="inline-block text-xs font-bold uppercase tracking-widest text-capoeira-orange mb-4">Watch and Be Inspired</span>
         <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-900 tracking-tight mb-6">Performance <span class="text-capoeira-orange">Videos</span></h2>
         <p class="text-neutral-500 font-light leading-relaxed">Unique moments from our shows, batizados, and special events.</p>
       </div>
-
       <div class="fade-up mb-12">
         <div class="relative rounded-3xl overflow-hidden shadow-2xl featured-glow">
           <div class="aspect-video w-full">
@@ -268,91 +268,66 @@
           <p class="text-sm text-neutral-500 mt-1">Watch the energy and talent of our group in action</p>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="flex items-center gap-4 mb-10 fade-up">
-        <div class="flex-1 h-px bg-gradient-to-r from-transparent to-capoeira-orange/20"></div>
-        <span class="text-xs font-bold uppercase tracking-widest text-capoeira-orange/60">More Videos</span>
-        <div class="flex-1 h-px bg-gradient-to-l from-transparent to-capoeira-orange/20"></div>
-      </div>
-
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="fade-up video-card group cursor-pointer" onclick="openVideoModal('https://www.youtube.com/embed/vz4_1Gk8am8?autoplay=1&rel=0')">
-          <div class="relative aspect-video rounded-2xl overflow-hidden shadow-lg">
-            <img src="https://img.youtube.com/vi/vz4_1Gk8am8/hqdefault.jpg" alt="Performance" class="video-thumb w-full h-full object-cover transition-transform duration-500">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
-            <div class="video-overlay absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 bg-black/20">
-              <div class="w-16 h-16 bg-capoeira-orange rounded-full flex items-center justify-center shadow-xl transform scale-90 group-hover:scale-100 transition-transform duration-300"><iconify-icon icon="lucide:play" width="28" class="text-white ml-1"></iconify-icon></div>
-            </div>
-            <div class="absolute top-3 left-3 px-2.5 py-1 bg-capoeira-orange text-white text-xs font-bold uppercase tracking-wider rounded-md">Performance</div>
+  <!-- CAPOEIRA SHOW (Cloudinary Video) -->
+  <section id="capoeira-show" class="py-24 lg:py-32 bg-white relative">
+    <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-capoeira-orange/20 to-transparent"></div>
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <!-- Text Side -->
+        <div class="fade-up order-2 lg:order-1">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-capoeira-orange mb-4">The Show</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-900 tracking-tight mb-6">
+            Capoeira <span class="text-capoeira-orange">Show</span>
+          </h2>
+          <p class="text-neutral-500 font-light leading-relaxed mb-6">
+            Capoeira and Samba de Roda are at the roots of our culture. Every time we step into the roda, we carry centuries of history, rhythm, and soul. Our shows are a celebration of this living heritage — an explosive mix of martial arts, dance, music, and acrobatics that captivates audiences of all ages.
+          </p>
+          <p class="text-neutral-500 font-light leading-relaxed mb-8">
+            From the mesmerizing sound of the berimbau to the lightning-fast kicks and fluid escapes, a capoeira show is more than a performance — it's an immersive experience that connects the audience directly to the energy and spirit of Brazil.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#contato" class="inline-flex items-center gap-2 px-6 py-3 bg-capoeira-orange text-white font-semibold rounded-full hover:bg-capoeira-orange-dark hover:-translate-y-0.5 transition-all duration-300 shadow-lg shadow-capoeira-orange/20">
+              <iconify-icon icon="lucide:calendar" width="18"></iconify-icon> Book a Show
+            </a>
+            <a href="https://www.instagram.com/enniscapoeira" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 border-2 border-neutral-200 text-neutral-700 font-semibold rounded-full hover:border-capoeira-orange hover:text-capoeira-orange hover:-translate-y-0.5 transition-all duration-300">
+              <iconify-icon icon="lucide:instagram" width="18"></iconify-icon> See More
+            </a>
           </div>
-          <div class="mt-4"><h3 class="font-bold text-neutral-900 group-hover:text-capoeira-orange transition-colors">Performance — Ennis Capoeira</h3><p class="text-sm text-neutral-500 mt-1">Our best moment on video</p></div>
+          <!-- Quick highlights -->
+          <div class="mt-10 grid grid-cols-2 gap-4">
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-capoeira-orange/5 border border-capoeira-orange/10">
+              <iconify-icon icon="lucide:zap" width="20" class="text-capoeira-orange flex-shrink-0"></iconify-icon>
+              <span class="text-sm font-medium text-neutral-700">Live Music</span>
+            </div>
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-capoeira-orange/5 border border-capoeira-orange/10">
+              <iconify-icon icon="lucide:flame" width="20" class="text-capoeira-orange flex-shrink-0"></iconify-icon>
+              <span class="text-sm font-medium text-neutral-700">Acrobatics</span>
+            </div>
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-capoeira-orange/5 border border-capoeira-orange/10">
+              <iconify-icon icon="lucide:users" width="20" class="text-capoeira-orange flex-shrink-0"></iconify-icon>
+              <span class="text-sm font-medium text-neutral-700">Audience Interaction</span>
+            </div>
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-capoeira-orange/5 border border-capoeira-orange/10">
+              <iconify-icon icon="lucide:heart" width="20" class="text-capoeira-orange flex-shrink-0"></iconify-icon>
+              <span class="text-sm font-medium text-neutral-700">Cultural Immersion</span>
+            </div>
+          </div>
         </div>
-
-        <div class="fade-up video-card group cursor-pointer" onclick="openVideoModal('https://www.youtube.com/embed/pTYPlDZwblc?autoplay=1&rel=0')">
-          <div class="relative aspect-video rounded-2xl overflow-hidden shadow-lg">
-            <img src="https://img.youtube.com/vi/pTYPlDZwblc/hqdefault.jpg" alt="Capoeira Short" class="video-thumb w-full h-full object-cover transition-transform duration-500">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
-            <div class="video-overlay absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 bg-black/20">
-              <div class="w-16 h-16 bg-capoeira-green rounded-full flex items-center justify-center shadow-xl transform scale-90 group-hover:scale-100 transition-transform duration-300"><iconify-icon icon="lucide:play" width="28" class="text-white ml-1"></iconify-icon></div>
-            </div>
-            <div class="absolute top-3 left-3 px-2.5 py-1 bg-capoeira-green text-white text-xs font-bold uppercase tracking-wider rounded-md">Short</div>
+        <!-- Video Side (Vertical) -->
+        <div class="fade-up order-1 lg:order-2 flex justify-center">
+          <div class="cloudinary-embed-wrap">
+            <iframe src="https://player.cloudinary.com/embed/?cloud_name=s70nbxkt&public_id=Capoeira_and_samba_de_roda_are_at_the_roots_of_our_culture._Every_time_we_step_into_the_roda_whe_qr7kmg" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
           </div>
-          <div class="mt-4"><h3 class="font-bold text-neutral-900 group-hover:text-capoeira-green transition-colors">Capoeira Highlight</h3><p class="text-sm text-neutral-500 mt-1">Quick moments of pure energy</p></div>
-        </div>
-
-        <div class="fade-up video-card group">
-          <div class="relative aspect-video rounded-2xl overflow-hidden shadow-lg">
-            <img src="https://z-cdn-media.chatglm.cn/files/fe1b3a59-b29b-4ede-ae28-ef390666d8f9.jpg?auth_key=1885353407-f074ac55cb61417a9563f38aef96f46c-0-a5c0f5c22c0be41baebe2e5f83446637" alt="Samba de Roda" class="video-thumb w-full h-full object-cover transition-transform duration-500">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
-            <div class="video-overlay absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 bg-black/20">
-              <div class="w-16 h-16 bg-capoeira-orange rounded-full flex items-center justify-center shadow-xl transform scale-90 group-hover:scale-100 transition-transform duration-300"><iconify-icon icon="lucide:play" width="28" class="text-white ml-1"></iconify-icon></div>
-            </div>
-            <div class="absolute top-3 left-3 px-2.5 py-1 bg-capoeira-orange text-white text-xs font-bold uppercase tracking-wider rounded-md">Samba de Roda</div>
-          </div>
-          <div class="mt-4"><h3 class="font-bold text-neutral-900 group-hover:text-capoeira-orange transition-colors">Samba de Roda — Live</h3><p class="text-sm text-neutral-500 mt-1">Contagious energy in the roda</p></div>
-        </div>
-
-        <div class="fade-up video-card group">
-          <div class="relative aspect-video rounded-2xl overflow-hidden shadow-lg">
-            <img src="https://z-cdn-media.chatglm.cn/files/069f2591-0285-4cf2-a529-bc957f1f5272.jpg?auth_key=1885353407-f6c19c9c03e244fab7afadfae7b7ab4e-0-df42cacb615781b58ad2fbce06e984a0" alt="Instruments" class="video-thumb w-full h-full object-cover transition-transform duration-500">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
-            <div class="video-overlay absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 bg-black/20">
-              <div class="w-16 h-16 bg-capoeira-green rounded-full flex items-center justify-center shadow-xl transform scale-90 group-hover:scale-100 transition-transform duration-300"><iconify-icon icon="lucide:play" width="28" class="text-white ml-1"></iconify-icon></div>
-            </div>
-            <div class="absolute top-3 left-3 px-2.5 py-1 bg-capoeira-green text-white text-xs font-bold uppercase tracking-wider rounded-md">Tradition</div>
-          </div>
-          <div class="mt-4"><h3 class="font-bold text-neutral-900 group-hover:text-capoeira-green transition-colors">Instruments and Tradition</h3><p class="text-sm text-neutral-500 mt-1">Berimbau, atabaque, and the soul of capoeira</p></div>
-        </div>
-
-        <div class="fade-up video-card group">
-          <div class="relative aspect-video rounded-2xl overflow-hidden shadow-lg">
-            <img src="https://z-cdn-media.chatglm.cn/files/df4a7d05-649d-49f7-ae22-6b34e8820653.jpg?auth_key=1885353407-342935b1a99f4f55ab8714fd117d38f1-0-110553e7eb650b544245d64b830215e4" alt="Roda" class="video-thumb w-full h-full object-cover transition-transform duration-500">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
-            <div class="video-overlay absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 bg-black/20">
-              <div class="w-16 h-16 bg-capoeira-orange rounded-full flex items-center justify-center shadow-xl transform scale-90 group-hover:scale-100 transition-transform duration-300"><iconify-icon icon="lucide:play" width="28" class="text-white ml-1"></iconify-icon></div>
-            </div>
-            <div class="absolute top-3 left-3 px-2.5 py-1 bg-capoeira-orange text-white text-xs font-bold uppercase tracking-wider rounded-md">Event</div>
-          </div>
-          <div class="mt-4"><h3 class="font-bold text-neutral-900 group-hover:text-capoeira-orange transition-colors">Group Encounter</h3><p class="text-sm text-neutral-500 mt-1">Games and rodas with guest groups</p></div>
-        </div>
-
-        <div class="fade-up video-card group">
-          <div class="relative aspect-video rounded-2xl overflow-hidden shadow-lg">
-            <img src="https://z-cdn-media.chatglm.cn/files/fdc63af0-cb9e-4e6e-9220-5ec99efad7e3.jpg?auth_key=1885353407-f5751382c25c40deb95356f6f8d0682f-0-54069d8e2952dbc94a3ea5d08b23f2fe" alt="Rhythm" class="video-thumb w-full h-full object-cover transition-transform duration-500">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
-            <div class="video-overlay absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 bg-black/20">
-              <div class="w-16 h-16 bg-capoeira-green rounded-full flex items-center justify-center shadow-xl transform scale-90 group-hover:scale-100 transition-transform duration-300"><iconify-icon icon="lucide:play" width="28" class="text-white ml-1"></iconify-icon></div>
-            </div>
-            <div class="absolute top-3 left-3 px-2.5 py-1 bg-capoeira-green text-white text-xs font-bold uppercase tracking-wider rounded-md">Music</div>
-          </div>
-          <div class="mt-4"><h3 class="font-bold text-neutral-900 group-hover:text-capoeira-green transition-colors">Rhythm and Clapping</h3><p class="text-sm text-neutral-500 mt-1">Mestre Mola and the full bateria</p></div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- PHOTOS -->
-  <section id="fotos" class="py-24 lg:py-32 bg-white relative">
+  <section id="fotos" class="py-24 lg:py-32 bg-neutral-50 relative">
     <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-capoeira-orange/20 to-transparent"></div>
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-16 fade-up">
@@ -360,97 +335,58 @@
         <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-900 tracking-tight mb-6">Event <span class="text-capoeira-orange">Photos</span></h2>
         <p class="text-neutral-500 font-light leading-relaxed">Every image tells a story of dedication, joy, and community.</p>
       </div>
-
       <div class="fade-up flex flex-wrap justify-center gap-3 mb-12">
         <button class="photo-filter active px-5 py-2 text-sm font-semibold rounded-full transition-all duration-300 bg-capoeira-orange text-white" data-filter="all">All</button>
         <button class="photo-filter px-5 py-2 text-sm font-semibold rounded-full transition-all duration-300 bg-neutral-100 text-neutral-600 hover:bg-capoeira-orange/10 hover:text-capoeira-orange" data-filter="festival">Festivals</button>
         <button class="photo-filter px-5 py-2 text-sm font-semibold rounded-full transition-all duration-300 bg-neutral-100 text-neutral-600 hover:bg-capoeira-orange/10 hover:text-capoeira-orange" data-filter="aula">Classes</button>
         <button class="photo-filter px-5 py-2 text-sm font-semibold rounded-full transition-all duration-300 bg-neutral-100 text-neutral-600 hover:bg-capoeira-orange/10 hover:text-capoeira-orange" data-filter="workshop">Workshops</button>
       </div>
-
       <div id="photoGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-
         <div class="photo-card fade-up" data-category="aula" onclick="openLightbox(this)">
           <img src="https://z-cdn-media.chatglm.cn/files/80571d44-bb9d-4b3a-a094-e3ae27d5299e.jpg?auth_key=1885353407-9513ca40424c48da82e3899ceba7f25b-0-b4fa1aa874e612c53f5a298f4e1be9b6" alt="Capoeira Music">
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-          <div class="photo-caption absolute bottom-0 left-0 right-0 p-4">
-            <span class="text-capoeira-orange text-xs font-bold uppercase tracking-wider">Class</span>
-            <h4 class="text-white font-bold text-sm mt-1">Music and Berimbau</h4>
-          </div>
+          <div class="photo-caption absolute bottom-0 left-0 right-0 p-4"><span class="text-capoeira-orange text-xs font-bold uppercase tracking-wider">Class</span><h4 class="text-white font-bold text-sm mt-1">Music and Berimbau</h4></div>
         </div>
-
         <div class="photo-card fade-up" data-category="festival" onclick="openLightbox(this)">
           <img src="https://z-cdn-media.chatglm.cn/files/77104a7e-c93b-4e6b-9790-ecbad5e9aca0.jpg?auth_key=1885353407-725bebae7258417dafb35aa8e1f143de-0-4f1be2677b58287e26eb07d6be87c1a3" alt="Joyful Moments">
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-          <div class="photo-caption absolute bottom-0 left-0 right-0 p-4">
-            <span class="text-capoeira-orange text-xs font-bold uppercase tracking-wider">Festival</span>
-            <h4 class="text-white font-bold text-sm mt-1">Joyful Moments</h4>
-          </div>
+          <div class="photo-caption absolute bottom-0 left-0 right-0 p-4"><span class="text-capoeira-orange text-xs font-bold uppercase tracking-wider">Festival</span><h4 class="text-white font-bold text-sm mt-1">Joyful Moments</h4></div>
         </div>
-
         <div class="photo-card fade-up" data-category="festival" onclick="openLightbox(this)">
           <img src="https://z-cdn-media.chatglm.cn/files/5fa65b23-e741-4157-aae8-412fb2f76891.jpg?auth_key=1885353407-acaf3c0d5a1d4fbbb20db080736501bc-0-b29fefd3488bc71a02ff8c9c9bb0ec49" alt="Capoeira Festival">
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-          <div class="photo-caption absolute bottom-0 left-0 right-0 p-4">
-            <span class="text-capoeira-orange text-xs font-bold uppercase tracking-wider">Festival</span>
-            <h4 class="text-white font-bold text-sm mt-1">Capoeira Festival Celebration</h4>
-          </div>
+          <div class="photo-caption absolute bottom-0 left-0 right-0 p-4"><span class="text-capoeira-orange text-xs font-bold uppercase tracking-wider">Festival</span><h4 class="text-white font-bold text-sm mt-1">Capoeira Festival Celebration</h4></div>
         </div>
-
         <div class="photo-card fade-up" data-category="workshop" onclick="openLightbox(this)">
           <img src="https://z-cdn-media.chatglm.cn/files/a0eb9372-ff3e-4ad8-b3be-caf4d52601d7.jpg?auth_key=1885353407-cb3919c493a54ec28913a364a2d0a49b-0-0b61f82e398fb3d29667a0817ea38e4f" alt="Cork and Galway Meetup">
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-          <div class="photo-caption absolute bottom-0 left-0 right-0 p-4">
-            <span class="text-capoeira-orange text-xs font-bold uppercase tracking-wider">Workshop</span>
-            <h4 class="text-white font-bold text-sm mt-1">Cork and Galway Meetup</h4>
-          </div>
+          <div class="photo-caption absolute bottom-0 left-0 right-0 p-4"><span class="text-capoeira-orange text-xs font-bold uppercase tracking-wider">Workshop</span><h4 class="text-white font-bold text-sm mt-1">Cork and Galway Meetup</h4></div>
         </div>
-
         <div class="photo-card fade-up" data-category="festival" onclick="openLightbox(this)">
           <img src="https://z-cdn-media.chatglm.cn/files/069f2591-0285-4cf2-a529-bc957f1f5272.jpg?auth_key=1885353407-f6c19c9c03e244fab7afadfae7b7ab4e-0-df42cacb615781b58ad2fbce06e984a0" alt="Instruments and Tradition">
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-          <div class="photo-caption absolute bottom-0 left-0 right-0 p-4">
-            <span class="text-capoeira-orange text-xs font-bold uppercase tracking-wider">Festival</span>
-            <h4 class="text-white font-bold text-sm mt-1">Instruments and Tradition</h4>
-          </div>
+          <div class="photo-caption absolute bottom-0 left-0 right-0 p-4"><span class="text-capoeira-orange text-xs font-bold uppercase tracking-wider">Festival</span><h4 class="text-white font-bold text-sm mt-1">Instruments and Tradition</h4></div>
         </div>
-
         <div class="photo-card fade-up" data-category="workshop" onclick="openLightbox(this)">
           <img src="https://z-cdn-media.chatglm.cn/files/146a4aa6-66de-4062-9fc3-13f1712303ce.jpg?auth_key=1885353407-5a7f0ed1444c4aef83f39ca7894fbaf9-0-780789a3d5f27b28cef7e7f633148341" alt="Ennis Capoeira Group">
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-          <div class="photo-caption absolute bottom-0 left-0 right-0 p-4">
-            <span class="text-capoeira-orange text-xs font-bold uppercase tracking-wider">Workshop</span>
-            <h4 class="text-white font-bold text-sm mt-1">Ennis Capoeira Group</h4>
-          </div>
+          <div class="photo-caption absolute bottom-0 left-0 right-0 p-4"><span class="text-capoeira-orange text-xs font-bold uppercase tracking-wider">Workshop</span><h4 class="text-white font-bold text-sm mt-1">Ennis Capoeira Group</h4></div>
         </div>
-
         <div class="photo-card fade-up" data-category="festival" onclick="openLightbox(this)">
           <img src="https://z-cdn-media.chatglm.cn/files/fe1b3a59-b29b-4ede-ae28-ef390666d8f9.jpg?auth_key=1885353407-f074ac55cb61417a9563f38aef96f46c-0-a5c0f5c22c0be41baebe2e5f83446637" alt="Samba de Roda">
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-          <div class="photo-caption absolute bottom-0 left-0 right-0 p-4">
-            <span class="text-capoeira-orange text-xs font-bold uppercase tracking-wider">Festival</span>
-            <h4 class="text-white font-bold text-sm mt-1">Samba de Roda</h4>
-          </div>
+          <div class="photo-caption absolute bottom-0 left-0 right-0 p-4"><span class="text-capoeira-orange text-xs font-bold uppercase tracking-wider">Festival</span><h4 class="text-white font-bold text-sm mt-1">Samba de Roda</h4></div>
         </div>
-
         <div class="photo-card fade-up" data-category="festival" onclick="openLightbox(this)">
           <img src="https://z-cdn-media.chatglm.cn/files/fdc63af0-cb9e-4e6e-9220-5ec99efad7e3.jpg?auth_key=1885353407-f5751382c25c40deb95356f6f8d0682f-0-54069d8e2952dbc94a3ea5d08b23f2fe" alt="Rhythm and Clapping">
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-          <div class="photo-caption absolute bottom-0 left-0 right-0 p-4">
-            <span class="text-capoeira-orange text-xs font-bold uppercase tracking-wider">Festival</span>
-            <h4 class="text-white font-bold text-sm mt-1">Rhythm and Clapping — Mestre Mola</h4>
-          </div>
+          <div class="photo-caption absolute bottom-0 left-0 right-0 p-4"><span class="text-capoeira-orange text-xs font-bold uppercase tracking-wider">Festival</span><h4 class="text-white font-bold text-sm mt-1">Rhythm and Clapping — Mestre Mola</h4></div>
         </div>
-
         <div class="photo-card fade-up col-span-2" data-category="festival" onclick="openLightbox(this)">
           <img src="https://z-cdn-media.chatglm.cn/files/df4a7d05-649d-49f7-ae22-6b34e8820653.jpg?auth_key=1885353407-342935b1a99f4f55ab8714fd117d38f1-0-110553e7eb650b544245d64b830215e4" alt="Contagious Energy">
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-          <div class="photo-caption absolute bottom-0 left-0 right-0 p-4">
-            <span class="text-capoeira-orange text-xs font-bold uppercase tracking-wider">Festival</span>
-            <h4 class="text-white font-bold text-sm mt-1">Contagious Energy in the Roda</h4>
-          </div>
+          <div class="photo-caption absolute bottom-0 left-0 right-0 p-4"><span class="text-capoeira-orange text-xs font-bold uppercase tracking-wider">Festival</span><h4 class="text-white font-bold text-sm mt-1">Contagious Energy in the Roda</h4></div>
         </div>
-
       </div>
     </div>
   </section>
@@ -462,63 +398,48 @@
     <div class="absolute top-20 left-10 w-64 h-64 border border-capoeira-orange/10 rounded-full"></div>
     <div class="absolute bottom-20 right-10 w-96 h-96 border border-capoeira-orange/5 rounded-full"></div>
     <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-capoeira-orange/5 rounded-full blur-[150px]"></div>
-
     <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
       <div class="text-center max-w-2xl mx-auto mb-16 fade-up">
         <span class="inline-block text-xs font-bold uppercase tracking-widest text-capoeira-orange mb-4">Beyond Borders</span>
         <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight mb-6">International <span class="text-capoeira-orange-light">Reach</span></h2>
         <p class="text-white/70 font-light leading-relaxed">Capoeira has gone beyond Brazil's borders and become a global phenomenon.</p>
       </div>
-
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
-        <div class="fade-up text-center p-6 rounded-2xl bg-white/5 backdrop-blur-sm border border-capoeira-orange/10">
-          <div class="text-4xl lg:text-5xl font-bold text-capoeira-orange mb-2">160+</div>
-          <div class="text-sm text-white/60 font-medium">Countries with Practice</div>
-        </div>
-        <div class="fade-up text-center p-6 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10">
-          <div class="text-4xl lg:text-5xl font-bold text-white mb-2">10M+</div>
-          <div class="text-sm text-white/60 font-medium">Practitioners Worldwide</div>
-        </div>
-        <div class="fade-up text-center p-6 rounded-2xl bg-white/5 backdrop-blur-sm border border-capoeira-orange/10">
-          <div class="text-4xl lg:text-5xl font-bold text-capoeira-orange mb-2">2014</div>
-          <div class="text-sm text-white/60 font-medium">UNESCO Heritage</div>
-        </div>
-        <div class="fade-up text-center p-6 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10">
-          <div class="text-4xl lg:text-5xl font-bold text-white mb-2">5000+</div>
-          <div class="text-sm text-white/60 font-medium">Groups Worldwide</div>
-        </div>
+        <div class="fade-up text-center p-6 rounded-2xl bg-white/5 backdrop-blur-sm border border-capoeira-orange/10"><div class="text-4xl lg:text-5xl font-bold text-capoeira-orange mb-2">160+</div><div class="text-sm text-white/60 font-medium">Countries with Practice</div></div>
+        <div class="fade-up text-center p-6 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10"><div class="text-4xl lg:text-5xl font-bold text-white mb-2">10M+</div><div class="text-sm text-white/60 font-medium">Practitioners Worldwide</div></div>
+        <div class="fade-up text-center p-6 rounded-2xl bg-white/5 backdrop-blur-sm border border-capoeira-orange/10"><div class="text-4xl lg:text-5xl font-bold text-capoeira-orange mb-2">2014</div><div class="text-sm text-white/60 font-medium">UNESCO Heritage</div></div>
+        <div class="fade-up text-center p-6 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10"><div class="text-4xl lg:text-5xl font-bold text-white mb-2">5000+</div><div class="text-sm text-white/60 font-medium">Groups Worldwide</div></div>
       </div>
-
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         <div class="fade-up p-8 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-capoeira-orange/30 hover:bg-white/8 transition-all duration-300 group">
           <div class="w-14 h-14 bg-capoeira-orange/20 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300"><iconify-icon icon="lucide:globe-2" width="28" class="text-capoeira-orange"></iconify-icon></div>
           <h3 class="text-xl font-bold text-white mb-3">Global Expansion</h3>
-          <p class="text-white/60 font-light leading-relaxed text-sm">Present on every continent, capoeira is practiced from Europe to Asia, from Africa to Oceania. It is one of the most exported Brazilian martial arts in the world.</p>
+          <p class="text-white/60 font-light leading-relaxed text-sm">Present on every continent, capoeira is practiced from Europe to Asia, from Africa to Oceania.</p>
         </div>
         <div class="fade-up p-8 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-capoeira-orange/30 hover:bg-white/8 transition-all duration-300 group">
           <div class="w-14 h-14 bg-capoeira-orange/20 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300"><iconify-icon icon="lucide:heart-handshake" width="28" class="text-capoeira-orange"></iconify-icon></div>
           <h3 class="text-xl font-bold text-white mb-3">Social Integration</h3>
-          <p class="text-white/60 font-light leading-relaxed text-sm">Social projects in over 50 countries use capoeira as an inclusion tool, helping children and youth in vulnerable situations find positive paths.</p>
+          <p class="text-white/60 font-light leading-relaxed text-sm">Social projects in over 50 countries use capoeira as an inclusion tool for vulnerable youth.</p>
         </div>
         <div class="fade-up p-8 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-capoeira-orange/30 hover:bg-white/8 transition-all duration-300 group">
           <div class="w-14 h-14 bg-capoeira-orange/20 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300"><iconify-icon icon="lucide:graduation-cap" width="28" class="text-capoeira-orange"></iconify-icon></div>
           <h3 class="text-xl font-bold text-white mb-3">Universities</h3>
-          <p class="text-white/60 font-light leading-relaxed text-sm">An academic subject at leading universities such as Harvard, Oxford, and UFBA. Capoeira is studied in anthropology, physical education, and cultural studies programs.</p>
+          <p class="text-white/60 font-light leading-relaxed text-sm">An academic subject at Harvard, Oxford, and UFBA in anthropology and cultural studies programs.</p>
         </div>
         <div class="fade-up p-8 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-capoeira-orange/30 hover:bg-white/8 transition-all duration-300 group">
           <div class="w-14 h-14 bg-capoeira-orange/20 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300"><iconify-icon icon="lucide:film" width="28" class="text-capoeira-orange"></iconify-icon></div>
           <h3 class="text-xl font-bold text-white mb-3">Pop Culture</h3>
-          <p class="text-white/60 font-light leading-relaxed text-sm">From Hollywood films to music videos, through video games and TV series, capoeira is a constant presence in global popular culture.</p>
+          <p class="text-white/60 font-light leading-relaxed text-sm">From Hollywood films to music videos and video games, capoeira is everywhere in pop culture.</p>
         </div>
         <div class="fade-up p-8 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-capoeira-orange/30 hover:bg-white/8 transition-all duration-300 group">
           <div class="w-14 h-14 bg-capoeira-orange/20 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300"><iconify-icon icon="lucide:trophy" width="28" class="text-capoeira-orange"></iconify-icon></div>
           <h3 class="text-xl font-bold text-white mb-3">Competitions</h3>
-          <p class="text-white/60 font-light leading-relaxed text-sm">World championships attract athletes of all levels, promoting technical excellence and the sporting spirit of capoeira.</p>
+          <p class="text-white/60 font-light leading-relaxed text-sm">World championships attract athletes of all levels, promoting technical excellence.</p>
         </div>
         <div class="fade-up p-8 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-capoeira-orange/30 hover:bg-white/8 transition-all duration-300 group">
           <div class="w-14 h-14 bg-capoeira-orange/20 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300"><iconify-icon icon="lucide:sparkles" width="28" class="text-capoeira-orange"></iconify-icon></div>
           <h3 class="text-xl font-bold text-white mb-3">Cultural Tourism</h3>
-          <p class="text-white/60 font-light leading-relaxed text-sm">Capoeira attracts thousands of tourists to Brazil and to events around the world, generating economic impact and promoting Brazilian culture.</p>
+          <p class="text-white/60 font-light leading-relaxed text-sm">Capoeira attracts thousands of tourists to Brazil and events worldwide.</p>
         </div>
       </div>
     </div>
@@ -533,7 +454,6 @@
         <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-900 tracking-tight mb-6">Get in <span class="text-capoeira-orange">Touch</span></h2>
         <p class="text-neutral-500 font-light leading-relaxed">Want to learn capoeira? Have questions? Don't hesitate to reach out.</p>
       </div>
-
       <div class="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
         <div class="fade-up">
           <form id="contactForm" class="space-y-5">
@@ -543,19 +463,22 @@
             <button type="submit" class="w-full py-3.5 bg-capoeira-orange text-white font-semibold rounded-xl hover:bg-capoeira-orange-dark hover:-translate-y-0.5 transition-all duration-300 shadow-lg shadow-capoeira-orange/20 hover:shadow-xl flex items-center justify-center gap-2"><iconify-icon icon="lucide:send" width="18"></iconify-icon> Send Message</button>
           </form>
         </div>
-
         <div class="fade-up space-y-6">
           <div class="flex items-start gap-4 p-5 rounded-2xl bg-neutral-50 border border-neutral-100 hover:border-capoeira-orange/20 transition-all duration-300">
             <div class="w-12 h-12 bg-capoeira-orange/10 rounded-xl flex items-center justify-center flex-shrink-0"><iconify-icon icon="lucide:map-pin" width="22" class="text-capoeira-orange"></iconify-icon></div>
             <div><h4 class="font-bold text-neutral-900 mb-1">Location</h4><p class="text-sm text-neutral-500 font-light">Ennis, County Clare, Ireland</p></div>
           </div>
           <div class="flex items-start gap-4 p-5 rounded-2xl bg-neutral-50 border border-neutral-100 hover:border-capoeira-orange/20 transition-all duration-300">
-            <div class="w-12 h-12 bg-capoeira-orange/10 rounded-xl flex items-center justify-center flex-shrink-0"><iconify-icon icon="lucide:clock" width="22" class="text-capoeira-orange"></iconify-icon></div>
-            <div><h4 class="font-bold text-neutral-900 mb-1">Schedule</h4><p class="text-sm text-neutral-500 font-light">Wednesday: Training + Roda<br>Saturday: Open Classes</p></div>
+            <div class="w-12 h-12 bg-capoeira-orange/10 rounded-xl flex items-center justify-center flex-shrink-0"><iconify-icon icon="lucide:phone" width="22" class="text-capoeira-orange"></iconify-icon></div>
+            <div><h4 class="font-bold text-neutral-900 mb-1">Phone</h4><p class="text-sm text-neutral-500 font-light">Wellington: <a href="tel:+353894552278" class="text-capoeira-orange hover:underline">+353 89 455 2278</a></p></div>
           </div>
           <div class="flex items-start gap-4 p-5 rounded-2xl bg-neutral-50 border border-neutral-100 hover:border-capoeira-orange/20 transition-all duration-300">
-            <div class="w-12 h-12 bg-capoeira-orange/10 rounded-xl flex items-center justify-center flex-shrink-0"><iconify-icon icon="lucide:instagram" width="22" class="text-capoeira-orange"></iconify-icon></div>
-            <div><h4 class="font-bold text-neutral-900 mb-1">Social Media</h4><p class="text-sm text-neutral-500 font-light">Follow us on Instagram for news and photos</p></div>
+            <div class="w-12 h-12 bg-capoeira-orange/10 rounded-xl flex items-center justify-center flex-shrink-0"><iconify-icon icon="lucide:mail" width="22" class="text-capoeira-orange"></iconify-icon></div>
+            <div><h4 class="font-bold text-neutral-900 mb-1">Email</h4><p class="text-sm text-neutral-500 font-light"><a href="mailto:enniscapoeira@gmail.com" class="text-capoeira-orange hover:underline">enniscapoeira@gmail.com</a></p></div>
+          </div>
+          <div class="flex items-start gap-4 p-5 rounded-2xl bg-neutral-50 border border-neutral-100 hover:border-capoeira-orange/20 transition-all duration-300">
+            <div class="w-12 h-12 bg-capoeira-orange/10 rounded-xl flex items-center justify-center flex-shrink-0"><iconify-icon icon="lucide:clock" width="22" class="text-capoeira-orange"></iconify-icon></div>
+            <div><h4 class="font-bold text-neutral-900 mb-1">Schedule</h4><p class="text-sm text-neutral-500 font-light">Wednesday: Training + Roda<br>Saturday: Open Classes</p></div>
           </div>
           <div class="p-6 rounded-2xl bg-gradient-to-br from-capoeira-orange to-capoeira-orange-dark text-white">
             <h4 class="font-bold text-lg mb-2">First Class Free!</h4>
@@ -582,6 +505,7 @@
           <ul class="space-y-2">
             <li><a href="#historia" class="text-white/50 text-sm hover:text-capoeira-orange transition-colors">History</a></li>
             <li><a href="#videos" class="text-white/50 text-sm hover:text-capoeira-orange transition-colors">Performance</a></li>
+            <li><a href="#capoeira-show" class="text-white/50 text-sm hover:text-capoeira-orange transition-colors">Capoeira Show</a></li>
             <li><a href="#fotos" class="text-white/50 text-sm hover:text-capoeira-orange transition-colors">Photos</a></li>
             <li><a href="#relevancia" class="text-white/50 text-sm hover:text-capoeira-orange transition-colors">Reach</a></li>
             <li><a href="#contato" class="text-white/50 text-sm hover:text-capoeira-orange transition-colors">Contact</a></li>
@@ -589,10 +513,13 @@
         </div>
         <div>
           <h4 class="font-bold text-capoeira-orange mb-4 text-sm uppercase tracking-wider">Follow Us</h4>
-          <div class="flex gap-3">
-            <a href="#" class="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center hover:bg-capoeira-orange transition-all duration-300"><iconify-icon icon="lucide:instagram" width="18"></iconify-icon></a>
-            <a href="#" class="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center hover:bg-capoeira-orange transition-all duration-300"><iconify-icon icon="lucide:facebook" width="18"></iconify-icon></a>
-            <a href="#" class="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center hover:bg-capoeira-orange transition-all duration-300"><iconify-icon icon="lucide:youtube" width="18"></iconify-icon></a>
+          <div class="flex gap-3 mb-4">
+            <a href="https://www.instagram.com/enniscapoeira" target="_blank" rel="noopener" class="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center hover:bg-capoeira-orange transition-all duration-300"><iconify-icon icon="lucide:instagram" width="18"></iconify-icon></a>
+            <a href="https://www.facebook.com/profile.php?id=61576991496785" target="_blank" rel="noopener" class="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center hover:bg-capoeira-orange transition-all duration-300"><iconify-icon icon="lucide:facebook" width="18"></iconify-icon></a>
+          </div>
+          <div class="space-y-2">
+            <a href="tel:+353894552278" class="flex items-center gap-2 text-white/50 text-sm hover:text-capoeira-orange transition-colors"><iconify-icon icon="lucide:phone" width="14"></iconify-icon> +353 89 455 2278</a>
+            <a href="mailto:enniscapoeira@gmail.com" class="flex items-center gap-2 text-white/50 text-sm hover:text-capoeira-orange transition-colors"><iconify-icon icon="lucide:mail" width="14"></iconify-icon> enniscapoeira@gmail.com</a>
           </div>
         </div>
       </div>
@@ -710,8 +637,13 @@
 
     document.getElementById('contactForm').addEventListener('submit', e => {
       e.preventDefault();
+      const form = e.target;
+      const name = form.querySelector('input[type="text"]').value;
+      const email = form.querySelector('input[type="email"]').value;
+      const message = form.querySelector('textarea').value;
+      window.location.href = 'mailto:enniscapoeira@gmail.com?subject=Contact from ' + encodeURIComponent(name) + '&body=' + encodeURIComponent('From: ' + name + '\nEmail: ' + email + '\n\n' + message);
       document.getElementById('toast').classList.add('show');
-      e.target.reset();
+      form.reset();
       setTimeout(() => document.getElementById('toast').classList.remove('show'), 4000);
     });
 
